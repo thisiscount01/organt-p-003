@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style></head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// ── FAITHFUL fidelity probe — reproduces the REAL in-game muzzle geometry so the
+//    "square in front of the eyes" reproduces here deterministically (unlike the flaky
+//    live qa_visual_probe). Matches index.html: fov 75, gunGroup(0.19,-0.14,-0.36),
+//    muzzleTip(0,0.022,-0.29) → camera-local muzzle (0.19,-0.118,-0.65), a LIT gun mesh
+//    near the barrel, a floor+sky so bloom has a realistic base, and renderWithBloom.
+import * as THREE from '/three.module.js';
+import VFXSystem, { VFX_CFG } from '/vfx.js';
+
+const W = 900, H = 520;
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x10141c); // dim arena sky (not pure black → realistic)
+
+const camera = new THREE.PerspectiveCamera(75, W / H, 0.05, 200);
+camera.rotation.order = 'YXZ';
+camera.position.set(0, 1.6, 0);
+scene.add(camera);
+
+// ── arena floor + a back wall so the frame isn't void (realistic luminance base) ──
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60),
+  new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const wall = new THREE.Mesh(new THREE.BoxGeometry(40, 8, 1),
+  new THREE.MeshStandardMaterial({ color: 0x39414f, roughness: 1 }));
+wall.position.set(0, 4, -12); scene.add(wall);
+
+scene.add(new THREE.HemisphereLight(0xbfd2ff, 0x202830, 0.9));
+const dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(3, 8, 2); scene.add(dl);
+
+// ── gun viewmodel (faithful child-of-camera placement + a real lit mesh near muzzle) ──
+const gunGroup = new THREE.Group();
+gunGroup.position.set(0.19, -0.14, -0.36);
+camera.add(gunGroup);
+const receiver = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.34),
+  new THREE.MeshStandardMaterial({ color: 0x23262e, metalness: 0.6, roughness: 0.4 }));
+gunGroup.add(receiver);
+const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.22, 12),
+  new THREE.MeshStandardMaterial({ color: 0x15171c, metalness: 0.7, roughness: 0.35 }));
+barrel.rotation.x = Math.PI / 2; barrel.position.set(0, 0.022, -0.2); gunGroup.add(barrel);
+const muzzleTip = new THREE.Object3D();
+muzzleTip.position.set(0, 0.022, -0.29); gunGroup.add(muzzleTip);
+
+const vfxSys = new VFXSystem({ THREE, scene, renderer, camera });
+vfxSys.setSize(W, H);
+
+const _wp = new THREE.Vector3();
+const _dir = new THREE.Vector3();
+
+// readback for numeric analysis
+const rb = document.createElement('canvas'); rb.width = W; rb.height = H;
+const rctx = rb.getContext('2d');
+function analyze(lumThresh) {
+  rctx.clearRect(0, 0, W, H); rctx.drawImage(canvas, 0, 0);
+  const img = rctx.getImageData(0, 0, W, H).data;
+  const lumAt = (x, y) => { const i = (y * W + x) * 4; return 0.299 * img[i] + 0.587 * img[i + 1] + 0.114 * img[i + 2]; };
+  let minx = W, maxx = -1, miny = H, maxy = -1, bright = 0, sat = 0;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const l = lumAt(x, y);
+    if (l > lumThresh) { bright++; if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
+    if (l > 250) sat++;                        // near-pure-white (clipped) pixels
+  }
+  if (bright === 0) return { bright: 0, sat: 0 };
+  const bw = maxx - minx + 1, bh = maxy - miny + 1, area = bw * bh;
+  const cellAvg = (x0, y0, x1, y1) => { let s = 0, n = 0; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { s += lumAt(x, y); n++; } return n ? s / n : 0; };
+  const cx0 = minx + (bw * 0.38 | 0), cx1 = minx + (bw * 0.62 | 0);
+  const cy0 = miny + (bh * 0.38 | 0), cy1 = miny + (bh * 0.62 | 0);
+  const centerLum = cellAvg(cx0, cy0, cx1, cy1);
+  const cw = Math.max(1, bw * 0.12 | 0), ch = Math.max(1, bh * 0.12 | 0);
+  const corner = (cellAvg(minx, miny, minx + cw, miny + ch) + cellAvg(maxx - cw, miny, maxx, miny + ch)
+                + cellAvg(minx, maxy - ch, minx + cw, maxy) + cellAvg(maxx - cw, maxy - ch, maxx, maxy)) / 4;
+  return {
+    bright, sat, bbox: [bw, bh],
+    fillRatio: +(bright / area).toFixed(3),                 // square≈1.0, round-soft<~0.8
+    satRatio:  +(sat / Math.max(1, bright)).toFixed(3),     // clipped-white fraction of the blob
+    contrast:  +(corner / Math.max(1, centerLum)).toFixed(3), // soft falloff → low; flat square → ~1
+    centerLum: +centerLum.toFixed(1), cornerLum: +corner.toFixed(1),
+  };
+}
+
+window.__fp = {
+  reset() { vfxSys.update(10); vfxSys.update(10); vfxSys.renderWithBloom(scene, camera, 0.016); },
+  fire() {
+    gunGroup.updateMatrixWorld(true);
+    muzzleTip.getWorldPosition(_wp);
+    _dir.set(0, 0, -1).applyQuaternion(camera.quaternion); // world shot dir = camera forward
+    vfxSys.spawnMuzzle(_wp, _dir);
+  },
+  // advance to a target age (seconds) in 60fps sub-steps, then render with bloom
+  renderAtAge(age) {
+    const stepN = Math.max(1, Math.round(age / 0.016));
+    const dt = age / stepN;
+    for (let i = 0; i < stepN; i++) { vfxSys.update(dt); vfxSys.renderWithBloom(scene, camera, dt); }
+    return analyze(60);
+  },
+  // worst case: many shots stacked (rapid fire across a few frames) then peak frame
+  fireBurst(n) { for (let i = 0; i < n; i++) { this.fire(); vfxSys.update(0.016); } },
+  analyze, VFX_CFG,
+};
+window.__ready = true;
+</script>
+</body>
+</html>

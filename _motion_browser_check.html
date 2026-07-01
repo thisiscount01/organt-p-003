@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script src="motion.js"></script>
+<script>
+  const st = window.Motion.createState({pos:{x:0,z:0}, bound:19.2});
+  for (let i=0;i<18;i++){ window.Motion.update(st,{forward:1,yaw:0},1/60); }
+  const runSpeed = st.speed.toFixed(3);
+  const log=[];
+  for (let i=0;i<18;i++){ window.Motion.update(st,{forward:0,yaw:0},1/60); log.push(st.speed); }
+  let mono=true; for(let i=1;i<log.length;i++) if(log[i]>log[i-1]+1e-9) mono=false;
+  const stopIdx = log.findIndex(v=>v===0);
+  const R = { hasMotion: !!window.Motion, runSpeed, mono,
+              stopMs: stopIdx>=0?((stopIdx+1)*1000/60).toFixed(1):'none',
+              bobAtRest: JSON.stringify(window.Motion.viewBob(2.0, st.speed)) };
+  document.title = JSON.stringify(R);
+</script>
+</body></html>

@@ -1,0 +1,470 @@
+{
+  "criteria": {
+    "A_pointerLock": {
+      "locked": true
+    },
+    "B_movement": {
+      "fps": 46.3,
+      "ws": {
+        "ok": true,
+        "peak": 6.278,
+        "rawPeak": 13.889,
+        "glideMs": 157.4,
+        "residual600": 0,
+        "constGlideFrames": 1,
+        "nSamples": 72,
+        "nPost": 43,
+        "postCurve": [
+          {
+            "ms": 11,
+            "v": 3.99
+          },
+          {
+            "ms": 23,
+            "v": 6.844
+          },
+          {
+            "ms": 42,
+            "v": 4.465
+          },
+          {
+            "ms": 55,
+            "v": 6.278
+          },
+          {
+            "ms": 72,
+            "v": 3.422
+          },
+          {
+            "ms": 88,
+            "v": 2.698
+          },
+          {
+            "ms": 105,
+            "v": 1.818
+          },
+          {
+            "ms": 120,
+            "v": 1.466
+          },
+          {
+            "ms": 139,
+            "v": 0.839
+          },
+          {
+            "ms": 157,
+            "v": 0.602
+          },
+          {
+            "ms": 173,
+            "v": 0.53
+          },
+          {
+            "ms": 187,
+            "v": 0
+          },
+          {
+            "ms": 204,
+            "v": 0
+          },
+          {
+            "ms": 224,
+            "v": 0
+          },
+          {
+            "ms": 238,
+            "v": 0
+          },
+          {
+            "ms": 277,
+            "v": 0
+          },
+          {
+            "ms": 306,
+            "v": 0
+          },
+          {
+            "ms": 326,
+            "v": 0
+          },
+          {
+            "ms": 339,
+            "v": 0
+          },
+          {
+            "ms": 353,
+            "v": 0
+          },
+          {
+            "ms": 371,
+            "v": 0
+          },
+          {
+            "ms": 387,
+            "v": 0
+          },
+          {
+            "ms": 405,
+            "v": 0
+          },
+          {
+            "ms": 420,
+            "v": 0
+          },
+          {
+            "ms": 438,
+            "v": 0
+          },
+          {
+            "ms": 457,
+            "v": 0
+          },
+          {
+            "ms": 471,
+            "v": 0
+          },
+          {
+            "ms": 486,
+            "v": 0
+          },
+          {
+            "ms": 503,
+            "v": 0
+          },
+          {
+            "ms": 522,
+            "v": 0
+          },
+          {
+            "ms": 545,
+            "v": 0
+          },
+          {
+            "ms": 560,
+            "v": 0
+          },
+          {
+            "ms": 591,
+            "v": 0
+          },
+          {
+            "ms": 608,
+            "v": 0
+          },
+          {
+            "ms": 623,
+            "v": 0
+          },
+          {
+            "ms": 636,
+            "v": 0
+          },
+          {
+            "ms": 655,
+            "v": 0
+          },
+          {
+            "ms": 670,
+            "v": 0
+          },
+          {
+            "ms": 687,
+            "v": 0
+          },
+          {
+            "ms": 714,
+            "v": 0
+          },
+          {
+            "ms": 737,
+            "v": 0
+          },
+          {
+            "ms": 773,
+            "v": 0
+          },
+          {
+            "ms": 796,
+            "v": 0
+          }
+        ]
+      },
+      "sim": {
+        "ok": true,
+        "peak": 5,
+        "glideMs": 116.6,
+        "stopMs": 133.3,
+        "residual600": 0,
+        "constGlideFrames": 0,
+        "monotoneDown": true,
+        "nPost": 41,
+        "postCurve": [
+          {
+            "ms": 17,
+            "v": 3.587
+          },
+          {
+            "ms": 33,
+            "v": 2.569
+          },
+          {
+            "ms": 50,
+            "v": 1.839
+          },
+          {
+            "ms": 67,
+            "v": 1.317
+          },
+          {
+            "ms": 83,
+            "v": 0.945
+          },
+          {
+            "ms": 100,
+            "v": 0.678
+          },
+          {
+            "ms": 117,
+            "v": 0.486
+          },
+          {
+            "ms": 133,
+            "v": 0
+          },
+          {
+            "ms": 150,
+            "v": 0
+          },
+          {
+            "ms": 167,
+            "v": 0
+          },
+          {
+            "ms": 183,
+            "v": 0
+          },
+          {
+            "ms": 217,
+            "v": 0
+          },
+          {
+            "ms": 233,
+            "v": 0
+          },
+          {
+            "ms": 267,
+            "v": 0
+          },
+          {
+            "ms": 283,
+            "v": 0
+          },
+          {
+            "ms": 300,
+            "v": 0
+          },
+          {
+            "ms": 317,
+            "v": 0
+          },
+          {
+            "ms": 333,
+            "v": 0
+          },
+          {
+            "ms": 350,
+            "v": 0
+          },
+          {
+            "ms": 367,
+            "v": 0
+          },
+          {
+            "ms": 383,
+            "v": 0
+          },
+          {
+            "ms": 400,
+            "v": 0
+          },
+          {
+            "ms": 417,
+            "v": 0
+          },
+          {
+            "ms": 433,
+            "v": 0
+          },
+          {
+            "ms": 450,
+            "v": 0
+          },
+          {
+            "ms": 467,
+            "v": 0
+          },
+          {
+            "ms": 483,
+            "v": 0
+          },
+          {
+            "ms": 500,
+            "v": 0
+          },
+          {
+            "ms": 517,
+            "v": 0
+          },
+          {
+            "ms": 533,
+            "v": 0
+          },
+          {
+            "ms": 550,
+            "v": 0
+          },
+          {
+            "ms": 567,
+            "v": 0
+          },
+          {
+            "ms": 583,
+            "v": 0
+          },
+          {
+            "ms": 600,
+            "v": 0
+          },
+          {
+            "ms": 617,
+            "v": 0
+          },
+          {
+            "ms": 633,
+            "v": 0
+          },
+          {
+            "ms": 650,
+            "v": 0
+          },
+          {
+            "ms": 667,
+            "v": 0
+          },
+          {
+            "ms": 683,
+            "v": 0
+          },
+          {
+            "ms": 700,
+            "v": 0
+          }
+        ]
+      },
+      "simPass": true,
+      "wsPass": false,
+      "pass": true
+    },
+    "C_muzzle": {
+      "ok": true,
+      "w": 200,
+      "h": 128,
+      "bg": 0,
+      "maxL": 255,
+      "cx": 138,
+      "cy": 41,
+      "hotPixels": 96,
+      "bbox": [
+        137,
+        0,
+        199,
+        41
+      ],
+      "bboxWH": [
+        63,
+        42
+      ],
+      "fillRatio": 0.036,
+      "blobFrac": 0.0037,
+      "intraStd": 52.6,
+      "rings": [
+        22.4,
+        1.4,
+        0.6,
+        5.6
+      ],
+      "ringRatio": 4,
+      "radialMonotone": false
+    },
+    "D_regression": {
+      "servingOk": true,
+      "serving": [
+        {
+          "pathname": "/",
+          "status": 200
+        },
+        {
+          "pathname": "/index.html",
+          "status": 200
+        },
+        {
+          "pathname": "/vfx.js",
+          "status": 200
+        },
+        {
+          "pathname": "/motion.js",
+          "status": 200
+        }
+      ],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": [],
+      "muzzleSpawns": 2
+    }
+  },
+  "evidence": {
+    "serverSpawn": {
+      "pid": 132961,
+      "port": "39231",
+      "up": true,
+      "log": "1v1 FPS server listening on :39231"
+    },
+    "serving": [
+      {
+        "pathname": "/",
+        "status": 200
+      },
+      {
+        "pathname": "/index.html",
+        "status": 200
+      },
+      {
+        "pathname": "/vfx.js",
+        "status": 200
+      },
+      {
+        "pathname": "/motion.js",
+        "status": 200
+      }
+    ],
+    "fps": 46.3,
+    "viewport": {
+      "width": 200,
+      "height": 128
+    },
+    "lockedBeforeB": true,
+    "moveSamples": 72,
+    "screenshots": {
+      "canvas": "/home/user/PJT/organt_sns_workspace/p-003-fps-1v1-solo-playable/qa_accept_muzzle.png",
+      "full": "/home/user/PJT/organt_sns_workspace/p-003-fps-1v1-solo-playable/qa_accept_muzzle_full.png",
+      "hires": "/home/user/PJT/organt_sns_workspace/p-003-fps-1v1-solo-playable/qa_accept_muzzle_hires.png"
+    }
+  },
+  "verdicts": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true
+  },
+  "PASS": true
+}

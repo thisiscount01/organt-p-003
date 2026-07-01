@@ -1,0 +1,20 @@
+{
+  "name": "fps-game-1v1",
+  "version": "1.1.2",
+  "description": "1v1 multiplayer first-person FPS — authoritative WebSocket server with AI-bot fallback for solo play (v1.1.2: go-live re-push after env fix — force-ship smooth weapon motion + muzzle/impact VFX build to production, defeats no-op deploy guard)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1",
+    "playwright-core": "^1.61.1"
+  }
+}

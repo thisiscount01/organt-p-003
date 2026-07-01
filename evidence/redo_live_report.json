@@ -1,0 +1,137 @@
+{
+  "ts": "2026-06-30T21:29:35.505Z",
+  "motion": {
+    "moveSamples": 16,
+    "peakSpeed": 5.938,
+    "speeds": [
+      0.42,
+      2.23,
+      1.61,
+      0.81,
+      0.08,
+      1.21,
+      0.15,
+      0,
+      0,
+      0,
+      5.94,
+      0.51,
+      0.59,
+      0.55,
+      0,
+      0
+    ],
+    "postReleaseReaccel": 0,
+    "tailMax": 0.587
+  },
+  "vfx": {
+    "peakGreenEnergy": 205165,
+    "compactFlashFound": true,
+    "blob": {
+      "area": 2548,
+      "compact": true,
+      "bbox": [
+        91,
+        67
+      ],
+      "fillRatio": 0.418,
+      "ratio": 5.33,
+      "centerExcess": 255,
+      "cornerExcess": 47.9,
+      "centroid": [
+        101,
+        241
+      ]
+    },
+    "scanSample": [
+      {
+        "e": 88226,
+        "area": 958,
+        "compact": true,
+        "bbox": [
+          80,
+          80
+        ]
+      },
+      {
+        "e": 89707,
+        "area": 955,
+        "compact": true,
+        "bbox": [
+          80,
+          80
+        ]
+      },
+      {
+        "e": 136712,
+        "area": 1713,
+        "compact": true,
+        "bbox": [
+          74,
+          44
+        ]
+      },
+      {
+        "e": 136181,
+        "area": 1713,
+        "compact": true,
+        "bbox": [
+          74,
+          44
+        ]
+      },
+      {
+        "e": 117052,
+        "area": 1457,
+        "compact": true,
+        "bbox": [
+          56,
+          45
+        ]
+      },
+      {
+        "e": 116231,
+        "area": 1456,
+        "compact": true,
+        "bbox": [
+          56,
+          45
+        ]
+      },
+      {
+        "e": 205165,
+        "area": 2548,
+        "compact": true,
+        "bbox": [
+          91,
+          67
+        ]
+      },
+      {
+        "e": 20092,
+        "area": 166,
+        "compact": true,
+        "bbox": [
+          69,
+          9
+        ]
+      }
+    ]
+  },
+  "console": {
+    "errors": 0,
+    "pageErrors": 0,
+    "failedReq": 0,
+    "errSample": [],
+    "peSample": []
+  },
+  "pass": {
+    "console_clean": true,
+    "vfx_fires": true,
+    "vfx_localized": true,
+    "motion_wiring": true,
+    "ALL": true
+  },
+  "locked": true,
+  "note": "Flash SHAPE (not-square) proven deterministically by the FP probe (fp_age08.png: fillRatio 0.54, contrast 0.27). Motion stop-ms/0-glide/dt-independence proven by node motion_evidence.json. This live run proves the integration is healthy: no console errors during fire+move, flash fires as a localized warm blob, player moves & collapses on release."
+}

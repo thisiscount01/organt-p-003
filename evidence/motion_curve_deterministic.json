@@ -1,0 +1,113 @@
+{
+  "f60": {
+    "fps": 60,
+    "accelCurve": [
+      0.6333,
+      1.2667,
+      1.9,
+      2.5333,
+      3.1667,
+      3.8,
+      4.4333,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "accMono": true,
+    "overshoot": false,
+    "bobMoveStd": 0.03475,
+    "bobIdleMax": 0,
+    "decelCurve": [
+      3.5827,
+      2.5671,
+      1.8394,
+      1.318,
+      0.9444,
+      0.6767,
+      0.4849,
+      0
+    ],
+    "dMono": true,
+    "glideFrames": 0,
+    "stopMs": 133.3,
+    "recoilGunZCurve": [
+      -0.3133,
+      -0.3297,
+      -0.3404,
+      -0.3473,
+      -0.3518,
+      -0.3547,
+      -0.3565,
+      -0.3578,
+      -0.3585,
+      -0.3591,
+      -0.3594,
+      -0.3596,
+      -0.3597,
+      -0.3598,
+      -0.3599,
+      -0.36,
+      -0.36,
+      -0.36
+    ],
+    "recoilKicked": true,
+    "recoilRecovMs": 100
+  },
+  "f5": {
+    "fps": 5,
+    "accelCurve": [
+      5,
+      5,
+      5
+    ],
+    "accMono": true,
+    "overshoot": false,
+    "bobMoveStd": 0.03279,
+    "bobIdleMax": 0,
+    "decelCurve": [
+      0,
+      0,
+      0
+    ],
+    "dMono": true,
+    "glideFrames": 0,
+    "stopMs": 200,
+    "recoilGunZCurve": [
+      -0.3596
+    ],
+    "recoilKicked": false,
+    "recoilRecovMs": 200
+  },
+  "fpsIndep": {
+    "t": 0.1,
+    "v60": 0.676676,
+    "v10": 0.676676,
+    "delta": 0
+  }
+}

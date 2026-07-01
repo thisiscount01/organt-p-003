@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}</style></head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from '/three.module.js';
+import VFXSystem, { VFX_CFG } from '/vfx.js';
+
+const W = window.innerWidth, H = window.innerHeight;
+const canvas = document.getElementById('c');
+canvas.width = W; canvas.height = H;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false);
+
+const scene  = new THREE.Scene();
+scene.background = new THREE.Color(0x05060a);   // near-black so additive glow + "square" plane both stand out
+const camera = new THREE.PerspectiveCamera(70, W / H, 0.01, 100);
+camera.position.set(0, 0, 0);
+camera.lookAt(0, 0, -1);
+scene.add(camera);
+
+const vfxSys = new VFXSystem({ THREE, scene, renderer, camera });
+vfxSys.setSize(W, H);
+
+// ── 2D readback canvas (drawImage handles the GL y-flip) ──
+const rb = document.createElement('canvas'); rb.width = W; rb.height = H;
+const rctx = rb.getContext('2d');
+
+function plainRender() { renderer.setRenderTarget(null); renderer.render(scene, camera); }
+
+// Analyze the current canvas: round-soft sprite vs flat square block.
+function analyze(lumThresh) {
+  rctx.clearRect(0, 0, W, H);
+  rctx.drawImage(canvas, 0, 0);
+  const img = rctx.getImageData(0, 0, W, H).data;
+  let minx = W, maxx = -1, miny = H, maxy = -1, bright = 0;
+  // bg luminance baseline ~ (5,6,10) → lum ~6; use lumThresh above that
+  const lumAt = (x, y) => {
+    const i = (y * W + x) * 4;
+    return 0.299 * img[i] + 0.587 * img[i + 1] + 0.114 * img[i + 2];
+  };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (lumAt(x, y) > lumThresh) { bright++; if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
+  }
+  if (bright === 0) return { bright: 0 };
+  const bw = maxx - minx + 1, bh = maxy - miny + 1, area = bw * bh;
+  // center cell (central 24% box) vs 4 corner cells (12% box each)
+  const cellAvg = (x0, y0, x1, y1) => {
+    let s = 0, n = 0;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { s += lumAt(x, y); n++; }
+    return n ? s / n : 0;
+  };
+  const cx0 = minx + bw * 0.38 | 0, cx1 = minx + bw * 0.62 | 0;
+  const cy0 = miny + bh * 0.38 | 0, cy1 = miny + bh * 0.62 | 0;
+  const centerLum = cellAvg(cx0, cy0, cx1, cy1);
+  const cw = Math.max(1, bw * 0.12 | 0), ch = Math.max(1, bh * 0.12 | 0);
+  const corner = (cellAvg(minx, miny, minx + cw, miny + ch)
+                + cellAvg(maxx - cw, miny, maxx, miny + ch)
+                + cellAvg(minx, maxy - ch, minx + cw, maxy)
+                + cellAvg(maxx - cw, maxy - ch, maxx, maxy)) / 4;
+  // luminance gradient (flat plane → ~0; soft gradient → larger)
+  let sum = 0, sum2 = 0, n = 0;
+  for (let y = miny; y <= maxy; y++) for (let x = minx; x <= maxx; x++) {
+    const l = lumAt(x, y); if (l > lumThresh) { sum += l; sum2 += l * l; n++; }
+  }
+  const mean = sum / n, std = Math.sqrt(Math.max(0, sum2 / n - mean * mean));
+  return {
+    bright, bbox: [bw, bh], area,
+    fillRatio: +(bright / area).toFixed(3),     // round soft < ~0.8 ; flat square ≈ 1.0
+    centerLum: +centerLum.toFixed(1),
+    cornerLum: +corner.toFixed(1),
+    contrast: +(corner / Math.max(1, centerLum)).toFixed(3), // round → <0.5 ; square → ~1.0
+    lumStd: +std.toFixed(1),                    // flat plane ≈ 0 ; gradient > 0
+  };
+}
+
+// Scenario driver (called from playwright)
+window.__vfx = {
+  THREE, VFX_CFG,
+  reset() {
+    // deactivate everything by ticking a huge dt twice, then clear screen
+    vfxSys.update(10); vfxSys.update(10);
+    plainRender();
+  },
+  // Muzzle right in front of camera, pointing away (down -Z)
+  muzzle() {
+    const pos = new THREE.Vector3(0, 0, -0.5);
+    const dir = new THREE.Vector3(0, 0, -1);
+    vfxSys.spawnMuzzle(pos, dir);
+  },
+  impact() {
+    const pos = new THREE.Vector3(0, 0, -2.0);
+    const nrm = new THREE.Vector3(0, 0, 1); // toward camera (−dir for a shot going -Z)
+    vfxSys.spawnImpact(pos, nrm);
+  },
+  // Tracer crossing the view at an angle (like the real muzzle-offset → crosshair beam),
+  // so it renders as a clear diagonal LINE rather than a foreshortened dot.
+  tracer() {
+    const from = new THREE.Vector3(-0.35, -0.22, -1.0);
+    const to   = new THREE.Vector3( 0.45,  0.28, -4.0);
+    vfxSys.spawnTracer(from, to);
+  },
+  step(dt) { vfxSys.update(dt); },
+  renderPlain() { plainRender(); },
+  renderBloom(dt) { vfxSys.renderWithBloom(scene, camera, dt); },
+  analyze(t) { return analyze(t == null ? 45 : t); },
+};
+window.__ready = true;
+</script>
+</body>
+</html>
